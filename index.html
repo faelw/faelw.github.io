@@ -1,318 +1,493 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FaelW | Portfólio de Apps Mobile</title>
+<meta name="description" content="Rafael (FaelW) — desenvolvedor Flutter independente. Portfólio de aplicativos de gestão, análise de loterias, místicos e lifestyle.">
+<meta property="og:title" content="FaelW | Portfólio de Apps Mobile">
+<meta property="og:description" content="Apps Flutter offline-first para profissionais, analistas e curiosos.">
+<meta name="theme-color" content="#07090F">
 
-<title>FaelW | AI Mobile Ecosystem</title>
-
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
 <style>
-:root {
-    --bg: #07090F;
-    --card: rgba(255,255,255,0.04);
-    --border: rgba(255,255,255,0.08);
-    --accent: #00E676;
-    --accent2: #00B0FF;
-    --text: #FFFFFF;
-    --muted: #94A3B8;
-    --gradient: linear-gradient(135deg, #00E676, #00B0FF);
+:root{
+  --bg:#07090F;
+  --bg2:#0B0F19;
+  --card:rgba(255,255,255,.035);
+  --card-h:rgba(255,255,255,.06);
+  --border:rgba(255,255,255,.08);
+  --accent:#00E676;
+  --accent2:#00B0FF;
+  --amber:#FFB300;
+  --violet:#B388FF;
+  --text:#F5F7FA;
+  --muted:#94A3B8;
+  --dim:#64748B;
+  --gradient:linear-gradient(135deg,#00E676,#00B0FF);
+  --radius:18px;
 }
-
-/* RESET */
 *{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.container{max-width:1200px;margin:0 auto;padding:0 5%}
 
-body{
-    font-family:'Outfit',sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    overflow-x:hidden;
-}
+/* Background */
+.glow{position:fixed;border-radius:50%;filter:blur(130px);z-index:-1;pointer-events:none}
+.glow.g1{width:700px;height:700px;background:rgba(0,230,118,.12);top:-250px;left:-250px}
+.glow.g2{width:600px;height:600px;background:rgba(0,176,255,.10);bottom:-250px;right:-200px}
+.grid-bg{position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:60px 60px;mask-image:radial-gradient(ellipse at top,#000 30%,transparent 75%)}
 
-/* BACKGROUND FX */
-.bg{
-    position:fixed;
-    width:800px;
-    height:800px;
-    background: radial-gradient(circle, rgba(0,230,118,0.15), transparent);
-    top:-200px;
-    left:-200px;
-    filter: blur(120px);
-    z-index:-1;
-}
+/* Header */
+header{position:fixed;top:0;width:100%;z-index:100;backdrop-filter:blur(14px);background:rgba(7,9,15,.7);border-bottom:1px solid var(--border)}
+.nav{display:flex;justify-content:space-between;align-items:center;height:68px}
+.logo{font-weight:800;font-size:1.35rem;text-decoration:none;letter-spacing:-.5px}
+.logo span{color:var(--accent)}
+.nav-links{display:flex;gap:2rem;align-items:center}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.95rem;transition:.25s}
+.nav-links a:hover{color:var(--text)}
+.lang{display:flex;border:1px solid var(--border);border-radius:30px;overflow:hidden}
+.lang button{background:none;border:0;color:var(--muted);font:600 .75rem 'Outfit';padding:.35rem .7rem;cursor:pointer}
+.lang button.on{background:var(--accent);color:#000}
+.nav-cta{padding:.5rem 1.1rem;border-radius:30px;background:var(--card-h);border:1px solid var(--border);color:var(--text)!important}
+.nav-cta:hover{border-color:var(--accent)}
+@media(max-width:820px){.nav-links a:not(.nav-cta){display:none}}
 
-/* HEADER */
-header{
-    position:fixed;
-    width:100%;
-    top:0;
-    backdrop-filter: blur(10px);
-    background: rgba(10,10,15,0.5);
-    border-bottom:1px solid var(--border);
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:1.2rem 5%;
-    z-index:100;
-}
+/* Hero */
+.hero{padding:150px 0 70px;display:grid;grid-template-columns:1.25fr .75fr;gap:3rem;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;padding:.4rem .9rem;border-radius:30px;background:rgba(0,230,118,.08);border:1px solid rgba(0,230,118,.25);color:var(--accent);font-size:.8rem;font-weight:600;margin-bottom:1.5rem}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hero h1{font-size:clamp(2.4rem,5vw,3.9rem);font-weight:800;line-height:1.08;letter-spacing:-1.5px;margin-bottom:1.4rem}
+.hero h1 .grad{background:var(--gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p.lead{color:var(--muted);font-size:1.15rem;max-width:580px;margin-bottom:2.2rem}
+.actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 2rem;border-radius:50px;font-weight:700;text-decoration:none;transition:.3s;font-size:.95rem}
+.btn-primary{background:var(--gradient);color:#04140B}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,230,118,.35)}
+.btn-ghost{border:1px solid var(--border);color:var(--text);background:var(--card)}
+.btn-ghost:hover{border-color:var(--accent2);transform:translateY(-3px)}
 
-.logo{
-    font-weight:800;
-    font-size:1.4rem;
-}
+.profile-card{background:linear-gradient(160deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid var(--border);border-radius:24px;padding:2rem;position:relative;overflow:hidden}
+.profile-card::after{content:'';position:absolute;inset:-1px;border-radius:24px;padding:1px;background:linear-gradient(135deg,rgba(0,230,118,.5),transparent 40%,transparent 60%,rgba(0,176,255,.5));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.avatar{width:72px;height:72px;border-radius:20px;background:var(--gradient);display:grid;place-items:center;font-size:1.8rem;font-weight:800;color:#04140B;margin-bottom:1.2rem}
+.profile-card h3{font-size:1.3rem}
+.profile-card .role{color:var(--muted);font-size:.9rem;margin-bottom:1.4rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.stat{background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:14px;padding:.9rem .6rem;text-align:center}
+.stat b{display:block;font-size:1.6rem;font-weight:800;background:var(--gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;line-height:1.1}
+.stat small{color:var(--muted);font-size:.72rem}
+@media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:120px}}
 
-.logo span{
-    color:var(--accent);
-}
+/* Stack strip */
+.stack{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:rgba(255,255,255,.015)}
+.stack .container{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem 2.5rem;padding-top:1.4rem;padding-bottom:1.4rem}
+.stack span{display:flex;align-items:center;gap:.55rem;color:var(--muted);font-size:.9rem;font-weight:500}
+.stack i{color:var(--accent2);font-size:1.1rem}
 
-header a{
-    color:white;
-    text-decoration:none;
-    opacity:0.8;
-    transition:.3s;
-}
-header a:hover{
-    opacity:1;
-    color:var(--accent);
-}
+/* Sections */
+section.block{padding:90px 0}
+.sec-head{text-align:center;max-width:680px;margin:0 auto 3rem}
+.sec-tag{color:var(--accent);font-size:.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+.sec-head h2{font-size:clamp(1.9rem,3.5vw,2.6rem);font-weight:800;letter-spacing:-1px;margin:.5rem 0 .8rem}
+.sec-head p{color:var(--muted)}
 
-/* HERO */
-.hero{
-    padding-top:120px;
-    text-align:center;
-    max-width:900px;
-    margin:auto;
-}
+/* Filters */
+.filters{display:flex;flex-direction:column;gap:1rem;align-items:center;margin-bottom:2.5rem}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
+.chip{background:var(--card);border:1px solid var(--border);color:var(--muted);padding:.5rem 1.1rem;border-radius:30px;cursor:pointer;font:500 .88rem 'Outfit';transition:.25s;display:flex;align-items:center;gap:.45rem}
+.chip:hover{color:var(--text);border-color:rgba(255,255,255,.2)}
+.chip.on{background:rgba(0,230,118,.12);border-color:var(--accent);color:var(--accent)}
+.chip .n{font-size:.72rem;opacity:.7}
+.chips.status .chip.on{background:rgba(0,176,255,.12);border-color:var(--accent2);color:var(--accent2)}
 
-.hero h1{
-    font-size:3.8rem;
-    font-weight:800;
-    background: var(--gradient);
-    -webkit-background-clip:text;
-    -webkit-text-fill-color:transparent;
-    margin-bottom:1.5rem;
-}
+/* App grid */
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.4rem}
+.app{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.6rem;display:flex;flex-direction:column;transition:.35s;position:relative;overflow:hidden;animation:fadeUp .5s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(16px)}}
+.app:hover{transform:translateY(-6px);background:var(--card-h);border-color:color-mix(in srgb,var(--c) 55%,transparent);box-shadow:0 20px 45px rgba(0,0,0,.5)}
+.app::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--c);opacity:.0;transition:.35s}
+.app:hover::before{opacity:1}
+.app-top{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;margin-bottom:1.1rem}
+.app-icon{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.35rem;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);flex-shrink:0}
+.badge{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .75rem;border-radius:20px;font-size:.7rem;font-weight:700;white-space:nowrap}
+.badge::before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+.b-live{background:rgba(0,230,118,.12);color:#00E676}
+.b-beta{background:rgba(0,176,255,.12);color:#40C4FF}
+.b-dev{background:rgba(255,179,0,.12);color:#FFB300}
+.app h3{font-size:1.2rem;font-weight:700;margin-bottom:.15rem}
+.app .cat{color:var(--dim);font-size:.78rem;font-weight:500;margin-bottom:.8rem}
+.app p{color:var(--muted);font-size:.93rem;margin-bottom:1.1rem;flex:1}
+.feats{list-style:none;margin-bottom:1.2rem;display:grid;gap:.35rem}
+.feats li{font-size:.84rem;color:#CBD5E1;display:flex;gap:.5rem;align-items:flex-start}
+.feats li i{color:var(--c);font-size:.7rem;margin-top:.45rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.2rem}
+.tag{font-size:.7rem;padding:.22rem .6rem;border-radius:8px;background:rgba(255,255,255,.05);color:var(--muted);border:1px solid var(--border)}
+.app-foot{display:flex;gap:.6rem;align-items:center;border-top:1px solid var(--border);padding-top:1rem;margin-top:auto}
+.app-foot a{display:inline-flex;align-items:center;gap:.5rem;font-size:.82rem;font-weight:600;text-decoration:none;padding:.5rem .95rem;border-radius:30px;background:rgba(255,255,255,.06);border:1px solid var(--border);transition:.25s}
+.app-foot a:hover{border-color:var(--c);color:var(--c)}
+.app-foot .soon{font-size:.8rem;color:var(--dim);display:flex;align-items:center;gap:.45rem}
+.empty{text-align:center;color:var(--muted);padding:3rem;grid-column:1/-1}
 
-.hero p{
-    color:var(--muted);
-    font-size:1.2rem;
-    margin-bottom:2rem;
-}
+/* Ecosystem */
+.eco{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
+.eco-item{padding:1.8rem;border-radius:var(--radius);border:1px solid var(--border);background:var(--card)}
+.eco-item i{font-size:1.5rem;margin-bottom:1rem;background:var(--gradient);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.eco-item h4{font-size:1.08rem;margin-bottom:.4rem}
+.eco-item p{color:var(--muted);font-size:.9rem}
 
-.btn{
-    display:inline-block;
-    padding:1rem 2.5rem;
-    border-radius:50px;
-    background:var(--gradient);
-    color:#000;
-    font-weight:700;
-    text-decoration:none;
-    transition:.3s;
-}
+/* Contact */
+.contact{text-align:center;border-radius:28px;padding:4rem 2rem;background:linear-gradient(135deg,rgba(0,230,118,.10),rgba(0,176,255,.08));border:1px solid rgba(0,230,118,.2)}
+.contact h2{font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:800;letter-spacing:-1px;margin-bottom:.8rem}
+.contact p{color:var(--muted);max-width:560px;margin:0 auto 2rem}
+.contact .actions{justify-content:center}
 
-.btn:hover{
-    transform:translateY(-4px);
-    box-shadow:0 10px 30px rgba(0,230,118,0.4);
-}
-
-/* TECH STACK */
-.tech{
-    display:flex;
-    justify-content:center;
-    gap:2rem;
-    margin:3rem 0;
-    opacity:.5;
-    flex-wrap:wrap;
-}
-
-.tech i{
-    font-size:1.5rem;
-}
-
-/* SECTION */
-.section{
-    padding:4rem 5%;
-}
-
-.section h2{
-    text-align:center;
-    font-size:2.2rem;
-    margin-bottom:1rem;
-}
-
-.section p{
-    text-align:center;
-    color:var(--muted);
-    margin-bottom:3rem;
-}
-
-/* GRID */
-.grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-    gap:2rem;
-    max-width:1200px;
-    margin:auto;
-}
-
-/* CARD */
-.card{
-    background: var(--card);
-    border:1px solid var(--border);
-    border-radius:20px;
-    padding:2rem;
-    backdrop-filter: blur(10px);
-    transition:.4s;
-    text-decoration:none;
-    color:inherit;
-    position:relative;
-    overflow:hidden;
-}
-
-.card::before{
-    content:'';
-    position:absolute;
-    inset:0;
-    background:linear-gradient(120deg, transparent, rgba(0,230,118,0.2), transparent);
-    opacity:0;
-    transition:.4s;
-}
-
-.card:hover::before{
-    opacity:1;
-}
-
-.card:hover{
-    transform:translateY(-8px) scale(1.02);
-    border-color:var(--accent);
-    box-shadow:0 20px 40px rgba(0,0,0,0.6);
-}
-
-.icon{
-    font-size:1.8rem;
-    margin-bottom:1rem;
-    color:var(--accent);
-}
-
-.card h3{
-    margin-bottom:.5rem;
-}
-
-.card p{
-    color:var(--muted);
-    font-size:.95rem;
-    margin-bottom:1.5rem;
-}
-
-/* BADGE */
-.badge{
-    display:inline-block;
-    padding:5px 12px;
-    border-radius:20px;
-    font-size:.7rem;
-    font-weight:700;
-}
-
-.live{
-    background:rgba(0,230,118,0.15);
-    color:#00E676;
-}
-
-.dev{
-    background:rgba(255,171,0,0.15);
-    color:#FFAB00;
-}
-
-/* FOOTER */
-footer{
-    border-top:1px solid var(--border);
-    padding:2rem;
-    text-align:center;
-    color:var(--muted);
-    margin-top:3rem;
-}
-
-/* MOBILE */
-@media(max-width:768px){
-    .hero h1{
-        font-size:2.5rem;
-    }
-}
+footer{border-top:1px solid var(--border);padding:2.2rem 0;margin-top:80px;color:var(--dim);font-size:.85rem}
+footer .container{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+footer .disc{max-width:640px;font-size:.78rem}
 </style>
 </head>
-
 <body>
 
-<div class="bg"></div>
+<div class="grid-bg"></div>
+<div class="glow g1"></div>
+<div class="glow g2"></div>
 
 <header>
-    <div class="logo">FaelW<span>.dev</span></div>
-    <a href="mailto:contact@faelw.dev"><i class="fa fa-envelope"></i></a>
+  <div class="container nav">
+    <a href="#top" class="logo">FaelW<span>.dev</span></a>
+    <nav class="nav-links">
+      <a href="#apps" data-i18n="nav_apps">Aplicativos</a>
+      <a href="#about" data-i18n="nav_about">Como trabalho</a>
+      <div class="lang">
+        <button data-lang="pt" class="on">PT</button>
+        <button data-lang="en">EN</button>
+      </div>
+      <a href="#contact" class="nav-cta" data-i18n="nav_contact">Contato</a>
+    </nav>
+  </div>
 </header>
 
-<section class="hero">
-    <h1>AI-Powered Mobile Ecosystem</h1>
-    <p>Building next-gen applications with data intelligence, automation and immersive user experiences.</p>
-    <a href="#apps" class="btn">Explore Apps</a>
-</section>
-
-<div class="tech">
-    <i class="fab fa-python"></i>
-    <i class="fab fa-android"></i>
-    <i class="fas fa-brain"></i>
-    <i class="fas fa-chart-line"></i>
-    <i class="fas fa-mobile-alt"></i>
-</div>
-
-<section id="apps" class="section">
-    <h2>My Apps</h2>
-    <p>Where data meets intelligence and experience</p>
-
-    <div class="grid">
-
-        <div class="card">
-            <div class="icon"><i class="fas fa-microchip"></i></div>
-            <h3>WD Pro</h3>
-            <p>Advanced predictive engine designed for high-level analytics and decision-making systems.</p>
-            <span class="badge dev">In Development</span>
-        </div>
-
-        <a href="#" class="card">
-            <div class="icon"><i class="fas fa-chart-line"></i></div>
-            <h3>LotoLab USA</h3>
-            <p>Real-time lottery analytics with gamified prediction and probability engine.</p>
-            <span class="badge live">Live</span>
-        </a>
-
-        <div class="card">
-            <div class="icon"><i class="fas fa-hand-sparkles"></i></div>
-            <h3>Eridanus Oracle</h3>
-            <p>Immersive tarot experience powered by visuals and symbolic interpretation.</p>
-            <span class="badge live">Live</span>
-        </div>
-
-        <div class="card">
-            <div class="icon"><i class="fas fa-shirt"></i></div>
-            <h3>Amaya Wardrobe</h3>
-            <p>AI wardrobe assistant with outfit generation based on style and weather.</p>
-            <span class="badge live">Live</span>
-        </div>
-
-        <div class="card">
-            <div class="icon"><i class="fas fa-database"></i></div>
-            <h3>LotoLab Brasil</h3>
-            <p>Complete Brazilian lottery intelligence platform with deep probability engine.</p>
-            <span class="badge live">Live</span>
-        </div>
-
+<main id="top">
+  <div class="container hero">
+    <div>
+      <div class="eyebrow"><span class="dot"></span><span data-i18n="eyebrow">Desenvolvedor Flutter independente</span></div>
+      <h1><span data-i18n="h1a">Apps que resolvem</span> <span class="grad" data-i18n="h1b">problemas reais</span></h1>
+      <p class="lead" data-i18n="lead">Crio aplicativos offline-first para profissionais autônomos, pequenos negócios e entusiastas — de gestão financeira e precificação a análise estatística de loterias e experiências místicas.</p>
+      <div class="actions">
+        <a href="#apps" class="btn btn-primary"><i class="fas fa-grip"></i><span data-i18n="cta_apps">Ver aplicativos</span></a>
+        <a href="#contact" class="btn btn-ghost"><i class="fas fa-paper-plane"></i><span data-i18n="cta_contact">Fale comigo</span></a>
+      </div>
     </div>
-</section>
+    <aside class="profile-card">
+      <div class="avatar">R</div>
+      <h3>Rafael · FaelW</h3>
+      <div class="role" data-i18n="role">Mobile Developer · Flutter & Dart</div>
+      <div class="stats">
+        <div class="stat"><b id="st-total">0</b><small data-i18n="st_total">apps</small></div>
+        <div class="stat"><b id="st-live">0</b><small data-i18n="st_live">publicados</small></div>
+        <div class="stat"><b id="st-dev">0</b><small data-i18n="st_dev">em construção</small></div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="stack">
+    <div class="container">
+      <span><i class="fas fa-mobile-screen"></i>Flutter / Dart</span>
+      <span><i class="fab fa-android"></i>Android · Google Play</span>
+      <span><i class="fas fa-database"></i>Drift · SQLite · Hive</span>
+      <span><i class="fas fa-diagram-project"></i>Riverpod · Clean Architecture</span>
+            <span><i class="fab fa-github"></i>GitHub Actions</span>
+    </div>
+  </div>
+
+  <section id="apps" class="block">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag" data-i18n="apps_tag">Portfólio</span>
+        <h2 data-i18n="apps_title">Meus aplicativos</h2>
+        <p data-i18n="apps_sub">Publicados, em teste e em desenvolvimento — todos projetados, construídos e mantidos de ponta a ponta.</p>
+      </div>
+
+      <div class="filters">
+        <div class="chips" id="cat-chips"></div>
+        <div class="chips status" id="status-chips"></div>
+      </div>
+
+      <div class="apps" id="app-grid"></div>
+    </div>
+  </section>
+
+  <section id="about" class="block" style="padding-top:20px">
+    <div class="container">
+      <div class="sec-head">
+        <span class="sec-tag" data-i18n="about_tag">Como trabalho</span>
+        <h2 data-i18n="about_title">Princípios por trás de cada app</h2>
+      </div>
+      <div class="eco">
+        <div class="eco-item"><i class="fas fa-wifi"></i><h4 data-i18n="p1t">Offline-first</h4><p data-i18n="p1d">Os dados ficam no aparelho do usuário. O app funciona sem internet, em qualquer lugar — da obra à estrada.</p></div>
+        <div class="eco-item"><i class="fas fa-user-gear"></i><h4 data-i18n="p2t">Feito para quem trabalha</h4><p data-i18n="p2d">Fluxos curtos e diretos, pensados para autônomos e pequenos negócios que não têm tempo a perder.</p></div>
+        <div class="eco-item"><i class="fas fa-scale-balanced"></i><h4 data-i18n="p3t">Dados honestos</h4><p data-i18n="p3d">Separação clara entre o que é real, estimado e projetado. Nada de números inventados ou promessas.</p></div>
+        <div class="eco-item"><i class="fas fa-earth-americas"></i><h4 data-i18n="p4t">Multi-idioma</h4><p data-i18n="p4d">Apps localizados para português, inglês, espanhol e outros idiomas, com versões regionais quando faz sentido.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="block" style="padding-top:20px">
+    <div class="container">
+      <div class="contact">
+        <h2 data-i18n="c_title">Vamos conversar?</h2>
+        <p data-i18n="c_sub">Dúvidas, sugestões, parcerias ou suporte para algum dos apps — envie uma mensagem.</p>
+        <div class="actions">
+          <a href="mailto:contact@faelw.dev" class="btn btn-primary"><i class="fas fa-envelope"></i>contact@faelw.dev</a>
+          <a href="https://github.com/faelw" target="_blank" rel="noopener" class="btn btn-ghost"><i class="fab fa-github"></i>GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
 <footer>
-    <p>© 2026 FaelW Development</p>
+  <div class="container">
+    <div>© <span id="year">2026</span> FaelW Development</div>
+    <div class="disc" data-i18n="disc">Os apps de loteria são ferramentas de organização e análise estatística. Não há garantia de prêmios; jogue com responsabilidade. Não somos afiliados a nenhuma operadora de loteria.</div>
+  </div>
 </footer>
 
+<script>
+/* =========================================================
+   EDITE AQUI: lista de apps.
+   status: "live" (publicado) | "beta" (em teste) | "dev" (em desenvolvimento)
+   play: link da Google Play (deixe "" se ainda não houver)
+   ========================================================= */
+const APPS = [
+  // ---------- Negócios & Produtividade ----------
+  { name:"WD Pro", cat:"biz", status:"live", icon:"fa-helmet-safety", color:"#00E676", play:"",
+    pt:{ d:"ERP de bolso para profissionais da construção civil: pedreiros, eletricistas, pintores e encanadores.",
+         f:["Orçamentos, agenda e recibos","Ramo de atuação configurável","Painel com indicadores do negócio"] },
+    en:{ d:"Pocket ERP for construction professionals: masons, electricians, painters and plumbers.",
+         f:["Quotes, scheduling and receipts","Configurable line of work","Business KPI dashboard"] },
+    tags:["Flutter","Offline-first","ERP"] },
+
+  { name:"ConfeiPro", cat:"biz", status:"beta", icon:"fa-cake-candles", color:"#FF80AB", play:"",
+    pt:{ d:"Gestão completa para confeiteiras e salgadeiras: custos, receitas, pedidos e financeiro.",
+         f:["Ficha técnica e custo por receita","Pedidos e clientes ilimitados","Lucro e margem por produto"] },
+    en:{ d:"Complete management for bakers and confectioners: costs, recipes, orders and finances.",
+         f:["Recipe costing sheets","Unlimited orders and customers","Profit and margin per product"] },
+    tags:["Flutter","Offline-first","Food business"] },
+
+  { name:"LastMile Driver", cat:"biz", status:"dev", icon:"fa-car-side", color:"#00B0FF", play:"",
+    pt:{ d:"Cockpit financeiro diário para motoristas de aplicativo e entregadores. Saiba quanto realmente sobrou.",
+         f:["Fechamento do dia em segundos","Melhores horários e lucro por km","Contas do carro e estimativa de IR"] },
+    en:{ d:"Daily financial cockpit for rideshare and delivery drivers. Know what you really earned.",
+         f:["Close your day in seconds","Best hours and profit per km","Car bills and tax estimate"] },
+    tags:["Flutter","Drift","Riverpod"] },
+
+  { name:"Corretor Pro", cat:"biz", status:"dev", icon:"fa-house-chimney", color:"#26C6DA", play:"",
+    pt:{ d:"Gestão imobiliária offline para corretores: clientes, imóveis, propostas, vendas e comissões.",
+         f:["Funil de propostas e vendas","Locações e financeiro","Metas mensais"] },
+    en:{ d:"Offline real-estate management for brokers: clients, listings, proposals, sales and commissions.",
+         f:["Proposal and sales pipeline","Rentals and finances","Monthly goals"] },
+    tags:["Flutter","Offline-first","Real estate"] },
+
+  { name:"Manicure Pro", cat:"biz", status:"dev", icon:"fa-spa", color:"#F48FB1", play:"",
+    pt:{ d:"Gestão para manicures e salões de beleza: agenda, clientes, insumos, equipe e financeiro.",
+         f:["Agenda e ficha de clientes","Insumos, ficha técnica e comissões","Pix, vales-presente e relatórios"] },
+    en:{ d:"Management for nail techs and beauty salons: schedule, clients, supplies, team and finances.",
+         f:["Schedule and client records","Supplies, costing and commissions","Pix, gift cards and reports"] },
+    tags:["Flutter","Drift","Riverpod"] },
+
+  { name:"Precifica Artesão", cat:"biz", status:"dev", icon:"fa-scissors", color:"#FFB74D", play:"",
+    pt:{ d:"Precificação justa para artesãos e serviços manuais — materiais, horas e margem no lugar certo.",
+         f:["Custo de material e mão de obra","Preço sugerido com margem","100% offline"] },
+    en:{ d:"Fair pricing for artisans and handmade services — materials, hours and margin done right.",
+         f:["Material and labor costs","Suggested price with margin","Fully offline"] },
+    tags:["Flutter","Offline-first","Pricing"] },
+
+
+
+  // ---------- Loterias & Análise ----------
+  { name:"LotoLab Brasil", cat:"lotto", status:"live", icon:"fa-chart-column", color:"#00E676", play:"",
+    pt:{ d:"Central de análise estatística das loterias brasileiras, com resultados, rateio e gerador inteligente.",
+         f:["Todas as modalidades em um só app","Piloto Automático de geração","Mapas de calor e conferidor"] },
+    en:{ d:"Statistical analysis hub for Brazilian lotteries, with results, prize breakdown and smart generator.",
+         f:["Every game in one app","Autopilot ticket generation","Heatmaps and ticket checker"] },
+    tags:["Flutter","Estatística","GitHub Actions"] },
+
+  { name:"LotoLab 15 Pro", cat:"lotto", status:"live", icon:"fa-table-cells", color:"#B388FF", play:"",
+    pt:{ d:"Ferramenta dedicada à Lotofácil: análises de dezenas, cartão interativo e jogo sugestão do dia.",
+         f:["Cartão interativo por quadrantes","Fechamentos e simulações","Resultados com rateio completo"] },
+    en:{ d:"Dedicated Lotofácil tool: number analysis, interactive ticket and daily suggested game.",
+         f:["Interactive quadrant ticket","Wheeling and simulations","Results with full prize breakdown"] },
+    tags:["Flutter","Lotofácil"] },
+
+  { name:"LotoLab USA", cat:"lotto", status:"live", icon:"fa-flag-usa", color:"#64B5F6", play:"",
+    pt:{ d:"Análise das loterias de Nova York com gerador de 8 motores, contagem regressiva e conferidor automático.",
+         f:["8 motores de geração","Wheeling system e gestão de banca","Contagem para o próximo sorteio"] },
+    en:{ d:"New York lottery analytics with an 8-engine generator, live draw countdown and auto-checker.",
+         f:["8 generation engines","Wheeling system and bankroll manager","Live draw countdown"] },
+    tags:["Flutter","English"] },
+
+  { name:"LotoLab Mega-Sena", cat:"lotto", status:"dev", icon:"fa-trophy", color:"#66BB6A", play:"",
+    pt:{ d:"App dedicado à Mega-Sena, com Operação Grande Prêmio para concursos acumulados e cartão interativo.",
+         f:["Operação Grande Prêmio","Cobertura de carteira","Prêmio do próximo concurso em tempo real"] },
+    en:{ d:"Dedicated Mega-Sena app with a Jackpot Operation for rollover draws and an interactive ticket.",
+         f:["Jackpot Operation","Portfolio coverage analysis","Live next-draw prize"] },
+    tags:["Flutter","Mega-Sena"] },
+
+  { name:"LotoLab Sorte", cat:"lotto", status:"dev", icon:"fa-clover", color:"#FFD54F", play:"",
+    pt:{ d:"Análise da Dia de Sorte com Fechamento Smart, geradores e missões diárias.",
+         f:["Fechamento Smart otimizado","Análises das dezenas sorteadas","Missões e sequência diária"] },
+    en:{ d:"Dia de Sorte analytics with Smart Wheeling, generators and daily missions.",
+         f:["Optimized Smart Wheeling","Drawn-number analytics","Daily missions and streaks"] },
+    tags:["Flutter","Dia de Sorte"] },
+
+  { name:"LotoLab México", cat:"lotto", status:"dev", icon:"fa-pepper-hot", color:"#EF5350", play:"",
+    pt:{ d:"Versão mexicana com identidade própria para Melate, Revancha e Revanchita.",
+         f:["Histórico completo do Melate","Ferramentas em espanhol","Visual com identidade mexicana"] },
+    en:{ d:"Mexican edition with its own identity for Melate, Revancha and Revanchita.",
+         f:["Full Melate history","Tools in Spanish","Mexican-inspired design"] },
+    tags:["Flutter","Español"] },
+
+  { name:"LotoLab Super Sete", cat:"lotto", status:"dev", icon:"fa-7", color:"#4FC3F7", play:"",
+    pt:{ d:"App exclusivo para a Super Sete, com análises por coluna e geradores específicos.",
+         f:["Análise por coluna","Geradores dedicados","Resultados atualizados"] },
+    en:{ d:"Standalone Super Sete app with per-column analytics and dedicated generators.",
+         f:["Per-column analysis","Dedicated generators","Up-to-date results"] },
+    tags:["Flutter","Super Sete"] },
+
+  // ---------- Místico & Entretenimento ----------
+  { name:"Eridanus Oracle", cat:"myst", status:"live", icon:"fa-hand-sparkles", color:"#B388FF",
+    play:"https://play.google.com/store/apps/details?id=com.westshop.eridanustarot",
+    pt:{ d:"Tarô, signos, I Ching e runas numa experiência imersiva de leitura simbólica.",
+         f:["Tiragens de tarô ilustradas","Horóscopo, I Ching e runas","Disponível em vários idiomas"] },
+    en:{ d:"Tarot, zodiac, I Ching and runes in an immersive symbolic reading experience.",
+         f:["Illustrated tarot spreads","Horoscope, I Ching and runes","Available in many languages"] },
+    tags:["Flutter","Multi-idioma"] },
+
+  { name:"Cosmic Atlas", cat:"myst", status:"dev", icon:"fa-star-and-crescent", color:"#7986CB", play:"",
+    pt:{ d:"Mapa do céu em tempo real com eventos astronômicos e mensagens de oráculo.",
+         f:["Céu ao vivo e eventos","Mensagens de oráculo","PT · EN · ES"] },
+    en:{ d:"Real-time sky map with astronomical events and oracle messages.",
+         f:["Live sky and events","Oracle messages","PT · EN · ES"] },
+    tags:["Flutter","Astronomia"] },
+
+  { name:"SpectroLab", cat:"myst", status:"dev", icon:"fa-satellite-dish", color:"#26A69A", play:"",
+    pt:{ d:"Jogo de investigação paranormal com radar e osciloscópio, progressão RPG, Oráculo e Grimório de entidades.",
+         f:["Radar com sensores do aparelho","Progressão estilo RPG","Grimório de entidades"] },
+    en:{ d:"Paranormal investigation game with radar and oscilloscope, RPG progression, Oracle and entity Grimoire.",
+         f:["Radar using device sensors","RPG-style progression","Entity Grimoire"] },
+    tags:["Flutter","Game","PT · EN · ES"] },
+
+  // ---------- Lifestyle ----------
+  { name:"Amaya Wardrobe", cat:"life", status:"live", icon:"fa-shirt", color:"#F06292", play:"",
+    pt:{ d:"Armário virtual com gerador de looks, organização de peças e moodboard de estilo.",
+         f:["Gerador de looks","Armário organizado por peça","Moodboard de inspiração"] },
+    en:{ d:"Virtual wardrobe with outfit generator, clothing organizer and style moodboard.",
+         f:["Outfit generator","Closet organized by item","Inspiration moodboard"] },
+    tags:["Flutter","Lifestyle"] },
+];
+
+const CATS = { all:{pt:"Todos",en:"All",icon:"fa-layer-group"},
+  biz:{pt:"Negócios & Produtividade",en:"Business & Productivity",icon:"fa-briefcase"},
+  lotto:{pt:"Loterias & Análise",en:"Lottery Analytics",icon:"fa-chart-line"},
+  myst:{pt:"Místico & Entretenimento",en:"Mystic & Entertainment",icon:"fa-moon"},
+  life:{pt:"Lifestyle",en:"Lifestyle",icon:"fa-heart"} };
+
+const STATUS = { all:{pt:"Todos os status",en:"Any status"},
+  live:{pt:"Publicado",en:"Live",cls:"b-live"},
+  beta:{pt:"Em teste",en:"Beta",cls:"b-beta"},
+  dev:{pt:"Em desenvolvimento",en:"In development",cls:"b-dev"} };
+
+const I18N = {
+  en:{ nav_apps:"Apps", nav_about:"How I work", nav_contact:"Contact",
+    eyebrow:"Independent Flutter developer", h1a:"Apps that solve", h1b:"real problems",
+    lead:"I build offline-first apps for freelancers, small businesses and enthusiasts — from financial management and pricing to lottery statistics and mystic experiences.",
+    cta_apps:"View apps", cta_contact:"Get in touch", role:"Mobile Developer · Flutter & Dart",
+    st_total:"apps", st_live:"live", st_dev:"in progress",
+    apps_tag:"Portfolio", apps_title:"My apps", apps_sub:"Live, in beta and in development — all designed, built and maintained end to end.",
+    about_tag:"How I work", about_title:"Principles behind every app",
+    p1t:"Offline-first", p1d:"Data stays on the user's device. Apps work without internet, anywhere — from the job site to the road.",
+    p2t:"Built for people who work", p2d:"Short, direct flows designed for freelancers and small businesses with no time to waste.",
+    p3t:"Honest data", p3d:"Clear separation between real, estimated and projected figures. No made-up numbers, no promises.",
+    p4t:"Multilingual", p4d:"Apps localized in Portuguese, English, Spanish and more, with regional editions where it makes sense.",
+    c_title:"Let's talk", c_sub:"Questions, feedback, partnerships or support for any app — send me a message.",
+    disc:"Lottery apps are organization and statistical analysis tools. Winnings are never guaranteed; please play responsibly. Not affiliated with any lottery operator.",
+    play:"Google Play", soon:"Coming soon", none:"No apps match these filters." },
+  pt:{ play:"Google Play", soon:"Em breve", none:"Nenhum app com esses filtros." }
+};
+
+let lang = "pt", fCat = "all", fStatus = "all";
+const ptDefaults = {};
+document.querySelectorAll("[data-i18n]").forEach(el => ptDefaults[el.dataset.i18n] = el.textContent);
+const t = k => (lang === "en" ? I18N.en[k] : (I18N.pt[k] ?? ptDefaults[k]));
+
+function renderChips(){
+  const count = c => c === "all" ? APPS.length : APPS.filter(a => a.cat === c).length;
+  document.getElementById("cat-chips").innerHTML = Object.entries(CATS).map(([k,v]) =>
+    `<button class="chip ${fCat===k?'on':''}" data-cat="${k}"><i class="fas ${v.icon}"></i>${v[lang]} <span class="n">${count(k)}</span></button>`).join("");
+  document.getElementById("status-chips").innerHTML = Object.entries(STATUS).map(([k,v]) =>
+    `<button class="chip ${fStatus===k?'on':''}" data-st="${k}">${v[lang]}</button>`).join("");
+}
+
+function renderApps(){
+  const order = {live:0,beta:1,dev:2};
+  const list = APPS.filter(a => (fCat==="all"||a.cat===fCat) && (fStatus==="all"||a.status===fStatus))
+                   .sort((a,b) => order[a.status]-order[b.status]);
+  const grid = document.getElementById("app-grid");
+  if(!list.length){ grid.innerHTML = `<div class="empty">${t("none")}</div>`; return; }
+  grid.innerHTML = list.map((a,i) => {
+    const L = a[lang], s = STATUS[a.status];
+    const foot = a.play
+      ? `<a href="${a.play}" target="_blank" rel="noopener"><i class="fab fa-google-play"></i>${t("play")}</a>`
+      : `<span class="soon"><i class="far fa-clock"></i>${a.status==="live" ? "Google Play" : t("soon")}</span>`;
+    return `<article class="app" style="--c:${a.color};animation-delay:${i*40}ms">
+      <div class="app-top">
+        <div class="app-icon"><i class="fas ${a.icon}"></i></div>
+        <span class="badge ${s.cls}">${s[lang]}</span>
+      </div>
+      <h3>${a.name}</h3>
+      <div class="cat">${CATS[a.cat][lang]}</div>
+      <p>${L.d}</p>
+      <ul class="feats">${L.f.map(x=>`<li><i class="fas fa-circle"></i>${x}</li>`).join("")}</ul>
+      <div class="tags">${a.tags.map(x=>`<span class="tag">${x}</span>`).join("")}</div>
+      <div class="app-foot">${foot}</div>
+    </article>`;
+  }).join("");
+}
+
+function applyLang(){
+  document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+  document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
+  document.querySelectorAll(".lang button").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
+  renderChips(); renderApps();
+}
+
+function countUp(id, n){
+  const el = document.getElementById(id); let v = 0;
+  const step = () => { v++; el.textContent = v; if(v < n) setTimeout(step, 60); };
+  if(n > 0) step();
+}
+
+document.addEventListener("click", e => {
+  const c = e.target.closest("[data-cat]"), s = e.target.closest("[data-st]"), l = e.target.closest("[data-lang]");
+  if(c){ fCat = c.dataset.cat; renderChips(); renderApps(); }
+  if(s){ fStatus = s.dataset.st; renderChips(); renderApps(); }
+  if(l){ lang = l.dataset.lang; try{localStorage.setItem("faelw_lang",lang)}catch(_){} applyLang(); }
+});
+
+try{ const saved = localStorage.getItem("faelw_lang"); if(saved) lang = saved; }catch(_){}
+document.getElementById("year").textContent = new Date().getFullYear();
+applyLang();
+countUp("st-total", APPS.length);
+countUp("st-live", APPS.filter(a=>a.status==="live").length);
+countUp("st-dev", APPS.filter(a=>a.status!=="live").length);
+</script>
 </body>
 </html>
